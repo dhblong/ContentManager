@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="src\ContentManager.Domain\ContentManager.Domain.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/ContentManager.Controllers/ContentManager.Controllers.csproj" />
+    <Project Path="src/ContentManager.UI/ContentManager.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ContentManager.UnitTests/ContentManager.UnitTests.csproj" />
+  </Folder>
+  <Project Path="src\ContentManager.Application\ContentManager.Application.csproj" />
+  <Project Path="src\ContentManager.Infrastructure\ContentManager.Infrastructure.csproj" />
+  <Project Path="src\ContentManager.Presentation\ContentManager.Presentation.csproj" />
+</Solution>
