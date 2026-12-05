@@ -1,0 +1,112 @@
+<Window x:Class="ContentManager.Presentation.Views.AuthenticationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:ContentManager.UI.Behaviors;assembly=ContentManager.UI"
+        Title="Bảo mật Content Manager"
+        Language="vi-VN"
+        Width="460"
+        SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Window.Resources>
+
+    <Border Padding="32"
+            Margin="20"
+            Background="{DynamicResource AppSurfaceBrush}"
+            BorderBrush="{DynamicResource AppBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+        <StackPanel>
+            <TextBlock Text="Content Manager"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AppTextBrush}" />
+            <TextBlock Text="Tạo mật khẩu chính"
+                       Margin="0,6,0,18"
+                       Foreground="{DynamicResource AppMutedTextBrush}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFirstRun}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock Text="Đăng nhập vào Content Manager"
+                       Margin="0,6,0,18"
+                       FontSize="14"
+                       Foreground="{DynamicResource AppMutedTextBrush}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFirstRun}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <TextBlock Text="Mật khẩu chính / mã PIN 6 chữ số" Foreground="{DynamicResource AppTextBrush}" />
+            <PasswordBox Margin="0,6,0,14"
+                         Padding="10,8"
+                         ui:SecurePasswordBox.IsEnabled="True"
+                         ui:SecurePasswordBox.SecurePassword="{Binding Password, Mode=TwoWay}" />
+
+            <StackPanel Visibility="{Binding IsFirstRun, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="Mã PIN phải gồm đúng 6 chữ số (0-9)."
+                           Margin="0,0,0,10"
+                           Foreground="{DynamicResource AppMutedTextBrush}" />
+                <TextBlock Text="Xác nhận mã PIN 6 chữ số" Foreground="{DynamicResource AppTextBrush}" />
+                <PasswordBox Margin="0,6,0,14"
+                             Padding="10,8"
+                             ui:SecurePasswordBox.IsEnabled="True"
+                             ui:SecurePasswordBox.SecurePassword="{Binding PasswordConfirmation, Mode=TwoWay}" />
+                <TextBlock Text="Gợi ý mật khẩu (không bắt buộc)" Foreground="{DynamicResource AppTextBrush}" />
+                <TextBox Text="{Binding PasswordHintInput, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,6,0,14"
+                         Padding="10,8" />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,12">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFirstRun}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Text="Gợi ý mật khẩu" Foreground="{DynamicResource AppMutedTextBrush}" />
+                <TextBlock Text="{Binding PasswordHint}"
+                           Foreground="{DynamicResource AppMutedTextBrush}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="#DC3545"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Thoát"
+                        Command="{Binding CancelCommand}"
+                        Padding="14,8"
+                        Margin="0,0,8,0" />
+                <Button Content="Tiếp tục"
+                        Command="{Binding SubmitCommand}"
+                        Padding="14,8"
+                        IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

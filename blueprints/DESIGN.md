@@ -60,3 +60,5 @@ Every screen should look like it belongs to the same product.
 # Window Layout
 
 Application uses
+
+Create toast notifies on bottom right corner

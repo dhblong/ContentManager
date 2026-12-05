@@ -3,35 +3,46 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+        xmlns:ui="clr-namespace:ContentManager.UI.Behaviors;assembly=ContentManager.UI"
+        xmlns:controls="clr-namespace:ContentManager.UI.Controls;assembly=ContentManager.UI"
+        xmlns:crawlerViews="clr-namespace:ContentManager.Presentation.Views"
+        xmlns:views="clr-namespace:ContentManager.Presentation.Views"
         mc:Ignorable="d"
         Title="Content Manager"
+        Language="vi-VN"
         Width="1500"
         Height="750"
         MinWidth="1000"
         MinHeight="600"
+        WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
-        Background="#F4F6F9"
-        FontFamily="Segoe UI"
-        FontSize="14">
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        FontSize="{Binding SettingsViewModel.FontSize}">
     <Window.Resources>
-        <SolidColorBrush x:Key="SidebarBrush" Color="#343A40" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#007BFF" />
-        <SolidColorBrush x:Key="MutedTextBrush" Color="#6C757D" />
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
-        <Style x:Key="SidebarIconStyle" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Style x:Key="SidebarIconStyle" TargetType="fa:IconBlock">
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Width" Value="28" />
             <Setter Property="TextAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Foreground" Value="#C2C7D0" />
+        </Style>
+
+        <Style x:Key="SidebarBrandHeaderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource AppSidebarBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                    <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
         <Style x:Key="HeaderButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="#6C757D" />
+            <Setter Property="Foreground" Value="{DynamicResource AppMutedTextBrush}" />
             <Setter Property="Padding" Value="12,0" />
             <Setter Property="MinWidth" Value="44" />
             <Setter Property="Cursor" Value="Hand" />
@@ -45,7 +56,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#F4F6F9" />
+                                <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -56,7 +67,7 @@
         <Style x:Key="SidebarButtonStyle" TargetType="Button">
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#C2C7D0" />
+            <Setter Property="Foreground" Value="{DynamicResource AppSidebarForegroundBrush}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="12,10" />
             <Setter Property="Margin" Value="7,2" />
@@ -79,6 +90,11 @@
                             <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
                                 <Setter Property="HorizontalContentAlignment" Value="Center" />
                                 <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="3,4" />
+                                <Setter Property="Foreground" Value="#C2C7D0" />
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="Transparent" />
                             </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -86,9 +102,48 @@
             </Setter>
         </Style>
 
+        <Style x:Key="ActiveSidebarButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource SidebarButtonStyle}">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SelectedSidebarButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource SidebarButtonStyle}">
+            <Setter Property="Background" Value="#E9ECEF" />
+            <Setter Property="Foreground" Value="#343A40" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="#C2C7D0" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MutedSidebarButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource SidebarButtonStyle}">
+            <Setter Property="Background" Value="#4B545C" />
+            <Setter Property="Foreground" Value="White" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="#C2C7D0" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <Style x:Key="CardBorderStyle" TargetType="Border">
-            <Setter Property="Background" Value="White" />
-            <Setter Property="BorderBrush" Value="#DEE2E6" />
+            <Setter Property="Background" Value="{DynamicResource AppSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="5" />
             <Setter Property="Margin" Value="0,0,14,14" />
@@ -109,7 +164,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="64" />
+            <RowDefinition Height="{Binding HeaderHeight}" />
             <RowDefinition Height="*" />
             <RowDefinition Height="40" />
         </Grid.RowDefinitions>
@@ -117,15 +172,15 @@
         <Border Grid.Row="0"
                 Grid.RowSpan="3"
                 Width="{Binding SidebarWidth}"
-                Background="{StaticResource SidebarBrush}">
+                Background="{DynamicResource AppSidebarBrush}">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="64" />
+                    <RowDefinition Height="{Binding HeaderHeight}" />
                     <RowDefinition Height="1" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0" Background="#343A40">
+                <Border Grid.Row="0" Style="{StaticResource SidebarBrandHeaderStyle}">
                     <Grid Margin="12,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="36" />
@@ -142,6 +197,7 @@
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
                                             <Setter Property="HorizontalAlignment" Value="Center" />
+                                            <Setter Property="Visibility" Value="Collapsed" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -149,7 +205,7 @@
                             <TextBlock Text="C"
                                        FontSize="20"
                                        FontWeight="Bold"
-                                       Foreground="#343A40"
+                                       Foreground="{DynamicResource AppTextBrush}"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center" />
                         </Border>
@@ -160,74 +216,78 @@
                                    FontSize="17"
                                    Foreground="White"
                                    VerticalAlignment="Center" />
+                        <TextBlock Text="CM"
+                                   Grid.ColumnSpan="2"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="White"
+                                   FontSize="32"
+                                   FontWeight="Bold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                     </Grid>
                 </Border>
 
-                <Border Grid.Row="1" Margin="8,0" Background="#4B545C" />
+                <Border Grid.Row="1" Margin="4,0" Background="#4B545C" />
 
                 <ScrollViewer Grid.Row="2"
                               VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="0,16,0,0">
+                    <StackPanel Margin="0,12,0,0">
 
-                        <Button Style="{StaticResource SidebarButtonStyle}"
-                                Background="{StaticResource AccentBrush}"
-                                Foreground="White"
-                                ToolTip="Starter Pages">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="26" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Orientation="Horizontal" Grid.ColumnSpan="3">
-                                    <TextBlock Style="{StaticResource SidebarIconStyle}"
-                                               Text="&#xE80A;"
-                                               Foreground="White" />
-                                    <TextBlock Text="Starter Pages"
-                                               Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                               VerticalAlignment="Center" />
-                                    <TextBlock Text="&#xE70D;"
-                                               FontFamily="Segoe MDL2 Assets"
-                                               FontSize="12"
-                                               Margin="8,0,0,0"
-                                               Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                               VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Grid>
+                        <Button Style="{StaticResource ActiveSidebarButtonStyle}"
+                                Command="{Binding ShowHomeCommand}"
+                                ToolTip="Trang khởi đầu">
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconBlock Style="{StaticResource SidebarIconStyle}"
+                                              Icon="GaugeHigh" />
+                                <TextBlock Text="Trang khởi đầu"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                           VerticalAlignment="Center" />
+                                <fa:IconBlock Icon="ChevronDown"
+                                              FontSize="12"
+                                              Margin="8,0,0,0"
+                                              Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                              VerticalAlignment="Center" />
+                            </StackPanel>
                         </Button>
 
-                        <Button Style="{StaticResource SidebarButtonStyle}"
-                                Background="#E9ECEF"
-                                Foreground="#343A40"
-                                Margin="7,1,7,2"
-                                ToolTip="Active Page">
+                        <Button Style="{StaticResource SelectedSidebarButtonStyle}"
+                                ToolTip="Trang đang hoạt động">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource SidebarIconStyle}" Text="&#xE915;" />
-                                <TextBlock Text="Active Page"
+                                <fa:IconBlock Style="{StaticResource SidebarIconStyle}"
+                                              Icon="Circle" />
+                                <TextBlock Text="Trang đang hoạt động"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MutedSidebarButtonStyle}"
+                                ToolTip="Trang không hoạt động">
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconBlock Style="{StaticResource SidebarIconStyle}"
+                                              Icon="Circle" />
+                                <TextBlock Text="Trang không hoạt động"
                                            Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
 
                         <Button Style="{StaticResource SidebarButtonStyle}"
-                                Background="#4B545C"
-                                Foreground="White"
-                                Margin="7,2,7,2"
-                                ToolTip="Inactive Page">
+                                ToolTip="Liên kết đơn giản">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource SidebarIconStyle}" Text="&#xE915;" />
-                                <TextBlock Text="Inactive Page"
-                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                           VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-
-                        <Button Style="{StaticResource SidebarButtonStyle}"
-                                Margin="7,4,7,2"
-                                ToolTip="Simple Link">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource SidebarIconStyle}" Text="&#xE71D;" />
-                                <TextBlock Text="Simple Link"
+                                <fa:IconBlock Style="{StaticResource SidebarIconStyle}"
+                                              Icon="TableCells" />
+                                <TextBlock Text="Liên kết đơn giản"
                                            Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
                                            VerticalAlignment="Center" />
                                 <Border
@@ -237,11 +297,35 @@
                                         Margin="8,0,0,0"
                                         Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="New"
+                                    <TextBlock Text="Mới"
                                                Foreground="White"
                                                FontSize="11"
                                                FontWeight="SemiBold" />
                                 </Border>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource SidebarButtonStyle}"
+                                Command="{Binding OpenCrawlerCommand}"
+                                ToolTip="Crawler website">
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconBlock Style="{StaticResource SidebarIconStyle}"
+                                              Icon="Globe" />
+                                <TextBlock Text="Crawler website"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource SidebarButtonStyle}"
+                                Command="{Binding OpenSettingsCommand}"
+                                ToolTip="Cài đặt">
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconBlock Style="{StaticResource SidebarIconStyle}"
+                                              Icon="Gear" />
+                                <TextBlock Text="Cài đặt"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                           VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -251,27 +335,36 @@
 
         <Border Grid.Column="1"
                 Grid.Row="0"
-                Background="White"
-                BorderBrush="#DEE2E6"
+                Background="{DynamicResource AppSurfaceBrush}"
+                BorderBrush="{DynamicResource AppBorderBrush}"
                 BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Right"
                             Orientation="Horizontal"
                             Margin="0,0,10,0">
-                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Search">
-                        <TextBlock Text="&#xE721;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="17"
-                                   Foreground="#6C757D" />
+                    <Button Style="{StaticResource HeaderButtonStyle}"
+                            Command="{Binding LogoutCommand}"
+                            ToolTip="Đăng xuất"
+                            Content="Đăng xuất" />
+                    <Button Style="{StaticResource HeaderButtonStyle}"
+                            Command="{Binding LockApplicationCommand}"
+                            ToolTip="Khóa ứng dụng">
+                        <fa:IconBlock Icon="Lock"
+                                      FontSize="17"
+                                      Foreground="{DynamicResource AppMutedTextBrush}" />
                     </Button>
-                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Messages">
+                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Tìm kiếm">
+                        <fa:IconBlock Icon="MagnifyingGlass"
+                                      FontSize="17"
+                                      Foreground="{DynamicResource AppMutedTextBrush}" />
+                    </Button>
+                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Tin nhắn">
                         <Grid Width="22" Height="22">
-                            <TextBlock Text="&#xE8BD;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="17"
-                                       Foreground="#6C757D"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
+                            <fa:IconBlock Icon="Comments"
+                                          FontSize="17"
+                                          Foreground="{DynamicResource AppMutedTextBrush}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
                             <Border Background="#DC3545"
                                     CornerRadius="8"
                                     Padding="4,2"
@@ -282,61 +375,64 @@
                             </Border>
                         </Grid>
                     </Button>
-                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Notifications">
+                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Thông báo">
                         <Grid Width="22" Height="22">
-                            <TextBlock Text="&#xE7F4;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="17"
-                                       Foreground="#6C757D"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
+                            <fa:IconBlock Icon="Bell"
+                                          FontSize="17"
+                                          Foreground="{DynamicResource AppMutedTextBrush}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
                             <Border Background="#FFC107"
                                     CornerRadius="8"
                                     Padding="4,2"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Top"
                                     Margin="0,-3,-5,0">
-                                <TextBlock Text="5" Foreground="#343A40" FontSize="10" />
+                                <TextBlock Text="5" Foreground="{DynamicResource AppTextBrush}" FontSize="10" />
                             </Border>
                         </Grid>
                     </Button>
-                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Fullscreen">
-                        <TextBlock Text="&#xE740;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="17"
-                                   Foreground="#6C757D" />
+                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Toàn màn hình">
+                        <fa:IconBlock Icon="Expand"
+                                      FontSize="17"
+                                      Foreground="{DynamicResource AppMutedTextBrush}" />
                     </Button>
-                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Applications">
-                        <TextBlock Text="&#xE71D;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="17"
-                                   Foreground="#6C757D" />
+                    <Button Style="{StaticResource HeaderButtonStyle}" ToolTip="Ứng dụng">
+                        <fa:IconBlock Icon="Grip"
+                                      FontSize="17"
+                                      Foreground="{DynamicResource AppMutedTextBrush}" />
                     </Button>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal">
                     <Button Style="{StaticResource HeaderButtonStyle}"
                             Command="{Binding ToggleSidebarCommand}"
-                            ToolTip="Toggle sidebar"
+                            ToolTip="Thu gọn hoặc mở rộng thanh bên"
                             Padding="20,0">
-                        <TextBlock Text="&#xE700;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="18"
-                                   Foreground="#6C757D" />
+                        <fa:IconBlock Icon="Bars"
+                                      FontSize="18"
+                                      Foreground="{DynamicResource AppMutedTextBrush}" />
                     </Button>
-                    <Button Style="{StaticResource HeaderButtonStyle}"
-                            Content="Home"
-                            FontSize="14"
-                            Padding="18,0" />
-                    <Button Style="{StaticResource HeaderButtonStyle}"
-                            Content="Content"
-                            FontSize="14"
-                            Padding="18,0" />
+                    <TextBlock Text="{Binding AppMemoryText}"
+                               ToolTip="Bộ nhớ vật lý hiện đang được tiến trình ứng dụng sử dụng."
+                               Foreground="{DynamicResource AppTextBrush}"
+                               VerticalAlignment="Center"
+                               Margin="18,0" />
+                    <Border Width="1"
+                            Height="24"
+                            Background="{DynamicResource AppBorderBrush}"
+                            VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding ManagedMemoryText}"
+                               ToolTip="Bộ nhớ heap do .NET quản lý đang sử dụng; không phải dung lượng cache riêng."
+                               Foreground="{DynamicResource AppTextBrush}"
+                               VerticalAlignment="Center"
+                               Margin="18,0" />
                 </StackPanel>
             </DockPanel>
         </Border>
 
         <Grid Grid.Column="1" Grid.Row="1">
+          <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="74" />
                 <RowDefinition Height="*" />
@@ -345,17 +441,17 @@
             <Grid Grid.Row="0" Margin="16,0">
                 <TextBlock Text="{Binding Title}"
                            FontSize="26"
-                           Foreground="#212529"
+                           Foreground="{DynamicResource AppTextBrush}"
                            VerticalAlignment="Center" />
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center">
-                    <TextBlock Text="Home"
-                               Foreground="{StaticResource AccentBrush}" />
+                    <TextBlock Text="Trang chủ"
+                               Foreground="{DynamicResource AppAccentBrush}" />
                     <TextBlock Text="  /  "
-                               Foreground="{StaticResource MutedTextBrush}" />
-                    <TextBlock Text="Starter Page"
-                               Foreground="{StaticResource MutedTextBrush}" />
+                               Foreground="{DynamicResource AppMutedTextBrush}" />
+                    <TextBlock Text="{Binding Title}"
+                               Foreground="{DynamicResource AppMutedTextBrush}" />
                 </StackPanel>
             </Grid>
 
@@ -371,41 +467,41 @@
                     <StackPanel Grid.Column="0">
                         <Border Style="{StaticResource CardBorderStyle}" Padding="20">
                             <StackPanel>
-                                <TextBlock Text="Card title"
+                                <TextBlock Text="Tiêu đề thẻ"
                                            FontSize="16"
-                                           Foreground="#212529" />
+                                           Foreground="{DynamicResource AppTextBrush}" />
                                 <TextBlock Margin="0,3,0,0"
                                            TextWrapping="Wrap"
-                                           Foreground="#212529"
-                                           Text="Some quick example text to build on the card title and make up the bulk of the card's content." />
+                                           Foreground="{DynamicResource AppTextBrush}"
+                                           Text="Đây là nội dung minh họa cho thẻ, giúp mô tả ngắn gọn thông tin chính." />
                                 <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-                                    <TextBlock Text="Card link"
-                                               Foreground="{StaticResource AccentBrush}" />
-                                    <TextBlock Text="Another link"
+                                    <TextBlock Text="Liên kết thẻ"
+                                               Foreground="{DynamicResource AppAccentBrush}" />
+                                    <TextBlock Text="Liên kết khác"
                                                Margin="24,0,0,0"
-                                               Foreground="{StaticResource AccentBrush}" />
+                                               Foreground="{DynamicResource AppAccentBrush}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardBorderStyle}"
-                                BorderBrush="{StaticResource AccentBrush}"
+                                BorderBrush="{DynamicResource AppAccentBrush}"
                                 BorderThickness="1,3,1,1"
                                 Padding="20">
                             <StackPanel>
-                                <TextBlock Text="Card title"
+                                <TextBlock Text="Tiêu đề thẻ"
                                            FontSize="16"
-                                           Foreground="#212529" />
+                                           Foreground="{DynamicResource AppTextBrush}" />
                                 <TextBlock Margin="0,3,0,0"
                                            TextWrapping="Wrap"
-                                           Foreground="#212529"
-                                           Text="Some quick example text to build on the card title and make up the bulk of the card's content." />
+                                           Foreground="{DynamicResource AppTextBrush}"
+                                           Text="Đây là nội dung minh họa cho thẻ, giúp mô tả ngắn gọn thông tin chính." />
                                 <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-                                    <TextBlock Text="Card link"
-                                               Foreground="{StaticResource AccentBrush}" />
-                                    <TextBlock Text="Another link"
+                                    <TextBlock Text="Liên kết thẻ"
+                                               Foreground="{DynamicResource AppAccentBrush}" />
+                                    <TextBlock Text="Liên kết khác"
                                                Margin="24,0,0,0"
-                                               Foreground="{StaticResource AccentBrush}" />
+                                               Foreground="{DynamicResource AppAccentBrush}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -419,35 +515,30 @@
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
                                 <Border Padding="20,0"
-                                        BorderBrush="#DEE2E6"
+                                        BorderBrush="{DynamicResource AppBorderBrush}"
                                         BorderThickness="0,0,0,1">
-                                    <TextBlock Text="Featured"
+                                    <TextBlock Text="Nổi bật"
                                                FontSize="18"
                                                VerticalAlignment="Center"
-                                               Foreground="#343A40" />
+                                               Foreground="{DynamicResource AppTextBrush}" />
                                 </Border>
                                 <StackPanel Grid.Row="1" Margin="20">
-                                    <TextBlock Text="Special title treatment"
+                                    <TextBlock Text="Nội dung nổi bật"
                                                FontSize="16"
-                                               Foreground="#212529" />
-                                    <TextBlock Text="With supporting text below as a natural lead-in to additional content."
+                                               Foreground="{DynamicResource AppTextBrush}" />
+                                    <TextBlock Text="Phần mô tả bổ sung cho nội dung chính."
                                                TextWrapping="Wrap"
-                                               Foreground="#212529" />
-                                    <Button Content="Go somewhere"
+                                               Foreground="{DynamicResource AppTextBrush}" />
+                                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                                            Content="Xem thêm"
                                             HorizontalAlignment="Left"
-                                            Margin="0,18,0,0"
-                                            Padding="13,9"
-                                            Background="{StaticResource AccentBrush}"
-                                            Foreground="White"
-                                            BorderThickness="0"
-                                            FontSize="14"
-                                            Cursor="Hand" />
+                                            Margin="0,18,0,0" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <Border Style="{StaticResource CardBorderStyle}"
-                                BorderBrush="{StaticResource AccentBrush}"
+                                BorderBrush="{DynamicResource AppAccentBrush}"
                                 BorderThickness="1,3,1,1">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -455,29 +546,24 @@
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
                                 <Border Padding="20,0"
-                                        BorderBrush="#DEE2E6"
+                                        BorderBrush="{DynamicResource AppBorderBrush}"
                                         BorderThickness="0,0,0,1">
-                                    <TextBlock Text="Featured"
+                                    <TextBlock Text="Nổi bật"
                                                FontSize="18"
                                                VerticalAlignment="Center"
-                                               Foreground="#343A40" />
+                                               Foreground="{DynamicResource AppTextBrush}" />
                                 </Border>
                                 <StackPanel Grid.Row="1" Margin="20">
-                                    <TextBlock Text="Special title treatment"
+                                    <TextBlock Text="Nội dung nổi bật"
                                                FontSize="16"
-                                               Foreground="#212529" />
-                                    <TextBlock Text="With supporting text below as a natural lead-in to additional content."
+                                               Foreground="{DynamicResource AppTextBrush}" />
+                                    <TextBlock Text="Phần mô tả bổ sung cho nội dung chính."
                                                TextWrapping="Wrap"
-                                               Foreground="#212529" />
-                                    <Button Content="Go somewhere"
+                                               Foreground="{DynamicResource AppTextBrush}" />
+                                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                                            Content="Xem thêm"
                                             HorizontalAlignment="Left"
-                                            Margin="0,18,0,0"
-                                            Padding="13,9"
-                                            Background="{StaticResource AccentBrush}"
-                                            Foreground="White"
-                                            BorderThickness="0"
-                                            FontSize="14"
-                                            Cursor="Hand" />
+                                            Margin="0,18,0,0" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -485,27 +571,97 @@
                 </Grid>
             </ScrollViewer>
         </Grid>
+            <views:SettingsView DataContext="{Binding SettingsViewModel}"
+                                Visibility="{Binding DataContext.IsSettingsOpen,
+                                                   RelativeSource={RelativeSource AncestorType={x:Type Window}},
+                                                   Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <crawlerViews:CrawlerDashboardView DataContext="{Binding CrawlerDashboardViewModel}"
+                                               Visibility="{Binding DataContext.IsCrawlerOpen,
+                                                                   RelativeSource={RelativeSource AncestorType={x:Type Window}},
+                                                                   Converter={StaticResource BooleanToVisibilityConverter}}" />
+        </Grid>
 
         <Border Grid.Column="1"
                 Grid.Row="2"
-                Background="White"
-                BorderBrush="#DEE2E6"
+                Background="{DynamicResource AppSurfaceBrush}"
+                BorderBrush="{DynamicResource AppBorderBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="16,0">
             <Grid>
                 <TextBlock VerticalAlignment="Center"
-                           Foreground="#6C757D">
-                    <Run Text="Copyright © 2026 " />
+                           Foreground="{DynamicResource AppMutedTextBrush}">
+                    <Run Text="Bản quyền © 2026 " />
                     <Run Text="Content Manager"
-                         Foreground="{StaticResource AccentBrush}"
+                         Foreground="{DynamicResource AppAccentBrush}"
                          FontWeight="SemiBold" />
-                    <Run Text=". All rights reserved." />
+                    <Run Text=". Mọi quyền được bảo lưu." />
                 </TextBlock>
-                <TextBlock Text="Content management"
+                <TextBlock Text="Quản lý nội dung"
                            HorizontalAlignment="Right"
                            VerticalAlignment="Center"
-                           Foreground="#6C757D" />
+                           Foreground="{DynamicResource AppMutedTextBrush}" />
             </Grid>
         </Border>
+
+        <Border Grid.Column="1"
+                Grid.Row="0"
+                Panel.ZIndex="15"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="12,7"
+                Background="#F8D7DA"
+                CornerRadius="4"
+                Visibility="{Binding IsSecurityErrorVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <TextBlock Text="{Binding SecurityError}"
+                       Foreground="#842029"
+                       TextWrapping="Wrap"
+                       MaxWidth="420" />
+        </Border>
+
+        <controls:NotificationHost Grid.ColumnSpan="2"
+                                   Grid.RowSpan="3"
+                                   Panel.ZIndex="15"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Bottom"
+                                   Margin="20"
+                                   ItemsSource="{Binding ToastNotifications}" />
+
+        <Grid Grid.ColumnSpan="2"
+              Grid.RowSpan="3"
+              Panel.ZIndex="20"
+              Background="#B8000000"
+              Visibility="{Binding IsSecurityLocked, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border Width="420"
+                    Padding="30"
+                    Background="{DynamicResource AppSurfaceBrush}"
+                    BorderBrush="{DynamicResource AppBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Ứng dụng đã khóa"
+                               FontSize="23"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource AppTextBrush}" />
+                    <TextBlock Text="Nhập mật khẩu chính để tiếp tục."
+                               Margin="0,6,0,18"
+                               Foreground="{DynamicResource AppMutedTextBrush}" />
+                    <PasswordBox Padding="10,8"
+                                 ui:SecurePasswordBox.IsEnabled="True"
+                                 ui:SecurePasswordBox.SecurePassword="{Binding UnlockPassword, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding SecurityError}"
+                               Foreground="#DC3545"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0" />
+                    <Button Content="Mở khóa"
+                            Command="{Binding UnlockCommand}"
+                            HorizontalAlignment="Right"
+                            Padding="16,8"
+                            Margin="0,18,0,0"
+                            IsDefault="True" />
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

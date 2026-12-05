@@ -2,6 +2,54 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
-         
+        <FontFamily x:Key="AppFontFamily">pack://application:,,,/ContentManager.Presentation;component/Fonts/#Roboto</FontFamily>
+        <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F4F6F9" />
+        <SolidColorBrush x:Key="AppSurfaceBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="AppTextBrush" Color="#212529" />
+        <SolidColorBrush x:Key="AppMutedTextBrush" Color="#6C757D" />
+        <SolidColorBrush x:Key="AppBorderBrush" Color="#DEE2E6" />
+        <SolidColorBrush x:Key="AppSidebarBrush" Color="#343A40" />
+        <SolidColorBrush x:Key="AppSidebarForegroundBrush" Color="#C2C7D0" />
+        <SolidColorBrush x:Key="AppAccentBrush" Color="#007BFF" />
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="13,9" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#0069D9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#0056B3" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#ADB5BD" />
+                                <Setter Property="Foreground" Value="#F8F9FA" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <sys:Double x:Key="AppFontSize" xmlns:sys="clr-namespace:System;assembly=mscorlib">14</sys:Double>
     </Application.Resources>
 </Application>

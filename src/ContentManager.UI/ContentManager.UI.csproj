@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <ItemGroup>
+    <PackageReference Include="FontAwesome.Sharp" Version="6.6.0" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net11.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
