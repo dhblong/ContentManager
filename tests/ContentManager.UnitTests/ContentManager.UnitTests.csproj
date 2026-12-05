@@ -22,6 +22,8 @@
     <ProjectReference Include="..\..\src\ContentManager.Domain\ContentManager.Domain.csproj" />
     <ProjectReference Include="..\..\src\ContentManager.Application\ContentManager.Application.csproj" />
     <ProjectReference Include="..\..\src\ContentManager.Controllers\ContentManager.Controllers.csproj" />
+    <ProjectReference Include="..\..\src\ContentManager.Crawler\ContentManager.Crawler.csproj" />
+    <ProjectReference Include="..\..\src\ContentManager.Infrastructure\ContentManager.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

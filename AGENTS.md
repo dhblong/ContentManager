@@ -998,6 +998,7 @@ Infrastructure is replaceable.
 Business Rules are not replaceable.
 Protect the Domain at all costs.
 Don't auto run unit test.
+Don't auto build release.
 
 ---
 

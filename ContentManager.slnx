@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="src\ContentManager.Domain\ContentManager.Domain.csproj" />
   <Folder Name="/src/">
+    <Project Path="src/ContentManager.Crawler/ContentManager.Crawler.csproj" />
     <Project Path="src/ContentManager.Controllers/ContentManager.Controllers.csproj" />
     <Project Path="src/ContentManager.UI/ContentManager.UI.csproj" />
   </Folder>

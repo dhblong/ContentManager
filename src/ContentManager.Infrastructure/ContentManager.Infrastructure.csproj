@@ -3,10 +3,13 @@
   <ItemGroup>
     <ProjectReference Include="..\ContentManager.Domain\ContentManager.Domain.csproj" />
     <ProjectReference Include="..\ContentManager.Application\ContentManager.Application.csproj" />
+    <ProjectReference Include="..\ContentManager.Crawler\ContentManager.Crawler.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
+    <PackageReference Include="MySqlConnector" Version="3.0.0" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -4,6 +4,7 @@
     <ProjectReference Include="..\ContentManager.Application\ContentManager.Application.csproj" />
     <ProjectReference Include="..\ContentManager.Infrastructure\ContentManager.Infrastructure.csproj" />
     <ProjectReference Include="..\ContentManager.Controllers\ContentManager.Controllers.csproj" />
+    <ProjectReference Include="..\ContentManager.Crawler\ContentManager.Crawler.csproj" />
     <ProjectReference Include="..\ContentManager.UI\ContentManager.UI.csproj" />
   </ItemGroup>
 
@@ -12,6 +13,12 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\Roboto.ttf" />
+    <None Update="Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>
